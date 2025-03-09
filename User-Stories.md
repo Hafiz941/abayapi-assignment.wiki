@@ -16,6 +16,23 @@
 
 ---
 
+### Feature: User Management
+
+#### Scenario: Admin creates a new user
+  Given I am an admin  
+  When I create a new user with name "John Doe", username "johndoe", and email "john.doe@example.com"  
+  Then the user should be created successfully  
+
+#### Scenario: End user registers an account
+  Given I am a new user  
+  When I register with name "Alice Smith", username "aliceS", and email "alice@example.com"  
+  Then my account should be created successfully  
+
+#### Scenario: User updates profile information
+  Given I am a registered user with username "aliceS"  
+  When I update my name to "Alice M. Smith"  
+  Then my profile should reflect the new name 
+
 ## Product Management Scenarios
 
 ### 2.1 Add Product
