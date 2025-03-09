@@ -4,34 +4,48 @@
 
 ### 1.1 User Creation
 - **Description**: As an admin, I want to create a new user by providing a name, username, and email address so they can access the system.
-- **Expected Outcome**: A new user is successfully created, and the system assigns them a unique ID.
-
-### 1.2 User Deletion
-- **Description**: As an admin, I want to delete a user from the system to remove inactive or unwanted accounts.
-- **Expected Outcome**: The user is successfully removed, and all their associated data (such as orders and products) is deleted.
-
-### 1.3 User Update
-- **Description**: As an admin, I want to update a user’s information, like their name, username, or email, in case they need to change it.
-- **Expected Outcome**: The updated information is saved, and the user’s details are correctly displayed in the system.
+- **Expected Outcome**: 
+  - A new user is successfully created.
+  - The system assigns them a unique ID.
 
 ---
 
-### Feature: User Management
-
-#### Scenario: Admin creates a new user
+### Scenario: Admin creates a new user
+- **Description**: An admin should be able to create a new user by providing their name, username, and email.
   Given I am an admin  
   When I create a new user with name "John Doe", username "johndoe", and email "john.doe@example.com"  
   Then the user should be created successfully  
 
-#### Scenario: End user registers an account
+---
+
+### Scenario: End user registers an account
+- **Description**: A new user should be able to register an account with a name, username, and email.
   Given I am a new user  
   When I register with name "Alice Smith", username "aliceS", and email "alice@example.com"  
   Then my account should be created successfully  
 
-#### Scenario: User updates profile information
+---
+
+### Scenario: User profile update
+- **Description**: A user should be able to update their profile information such as name, username, or email.
   Given I am a registered user with username "aliceS"  
   When I update my name to "Alice M. Smith"  
-  Then my profile should reflect the new name 
+  Then my profile should reflect the new name  
+
+---
+
+### 1.2 User Deletion
+- **Description**: As an admin, I want to delete a user from the system to remove inactive or unwanted accounts.
+- **Expected Outcome**: 
+  - The user is successfully removed.
+  - All their associated data (such as orders and products) is deleted.
+
+#### Scenario: Admin deletes a user
+- **Description**: An admin should be able to delete a user from the system, removing all their associated data.
+  Given I am an admin  
+  When I delete the user "aliceS"  
+  Then the user "aliceS" should be removed from the system  
+
 
 ## Product Management Scenarios
 
